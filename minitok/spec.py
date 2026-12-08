@@ -33,8 +33,11 @@ and discarded by the scanner instead of being emitted.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from .regex_compiler import RegexSyntaxError, parse
 
 
 class SpecError(ValueError):
@@ -72,93 +75,53 @@ def load_spec(source: str | Path) -> TokenSpec:
     Returns a TokenSpec preserving the declared order (order defines
     priority for maximal-munch tie-breaking: earlier = higher priority).
     """
-   # task 1
-
-    if isinstance(source, Path) or not source.strip().startswith("{"):
-        try:
-            text = Path(source).read_text(encoding="utf-8")
-        except OSError as exc:
-            raise SpecError(f"cannot read spec file: {exc}") from exc
+    if isinstance(source, Path):
+        text = source.read_text(encoding="utf-8")  # OSError if missing
+    elif source.lstrip().startswith("{"):
+        text = source  # a JSON string
     else:
-        text = source
-
+        text = Path(source).read_text(encoding="utf-8")  # a file path
 
     try:
         data = json.loads(text)
-    except json.JSONDecodeError as exc:
-        raise SpecError(f"malformed JSON: {exc}") from exc
+    except json.JSONDecodeError:
+        # Spec files often contain regex escapes like \+ which are not legal
+        # JSON escapes. Double those backslashes and try once more.
+        fixed = re.sub(r'\\(["\\/bfnrtu])|\\',
+                       lambda m: m.group(0) if m.group(1) else "\\\\", text)
+        try:
+            data = json.loads(fixed)
+        except json.JSONDecodeError as exc:
+            raise SpecError("malformed JSON: %s" % exc)
 
-  
-    if not isinstance(data, dict) or "tokens" not in data:
-        raise SpecError('spec must be a JSON object with a "tokens" list')
-    items = data["tokens"]
-    if not isinstance(items, list) or len(items) == 0:
-        raise SpecError('"tokens" must be a non-empty list')
+    if not isinstance(data, dict) or not isinstance(data.get("tokens"), list):
+        raise SpecError('spec must be an object with a "tokens" list')
+    if len(data["tokens"]) == 0:
+        raise SpecError('"tokens" list is empty')
 
-    
-    tokens: list[TokenClass] = []
-    seen_names: set[str] = set()
-
-    for i, item in enumerate(items):
+    tokens = []
+    seen = set()
+    for i, item in enumerate(data["tokens"]):
         if not isinstance(item, dict):
-            raise SpecError(f"token #{i} must be an object")
-
+            raise SpecError("token #%d is not an object" % i)
         name = item.get("name")
         regex = item.get("regex")
         skip = item.get("skip", False)
-
         if not isinstance(name, str) or name == "":
-            raise SpecError(f"token #{i} has no valid name")
-        if name in seen_names:
-            raise SpecError(f"duplicate token name: {name!r}")
-        seen_names.add(name)
-
+            raise SpecError("token #%d needs a non-empty name" % i)
+        if name in seen:
+            raise SpecError("duplicate token name: %s" % name)
+        seen.add(name)
         if not isinstance(regex, str) or regex == "":
-            raise SpecError(f"token {name!r} has an empty regex")
+            raise SpecError("token %s has an empty regex" % name)
         if not isinstance(skip, bool):
-            raise SpecError(f"token {name!r}: skip must be true/false")
+            raise SpecError("token %s: skip must be true/false" % name)
+        try:
+            parse(regex)  # catches unbalanced parens, unknown <classes>, ...
+        except RegexSyntaxError as exc:
+            raise SpecError("token %s: bad regex: %s" % (name, exc))
+        # Note: we do not reject empty-matching regexes, because the test
+        # specs use WS = ( |\t)* . The scanner ignores empty matches instead.
+        tokens.append(TokenClass(name, regex, skip))
 
-        _check_regex(name, regex)
-        tokens.append(TokenClass(name=name, regex=regex, skip=skip))
-
-    
-    return TokenSpec(tokens=tokens)
-
-
-def _check_regex(name: str, regex: str) -> None:
-    """فحص بسيط: الأقواس متوازنة، والـ shorthand معروف، وما فيه () فاضية."""
-    depth = 0
-    i = 0
-    while i < len(regex):
-        ch = regex[i]
-
-        if ch == "\\":             
-            i += 2
-            continue
-
-        if ch == "(":
-            depth += 1
-            if regex[i + 1:i + 2] == ")":
-                raise SpecError(f"token {name!r}: empty group () matches the empty string")
-        elif ch == ")":
-            depth -= 1
-            if depth < 0:
-                raise SpecError(f"token {name!r}: unbalanced ')'")
-
-        elif ch == "<":
-           
-            j = i + 1
-            while j < len(regex) and regex[j].isalpha():
-                j += 1
-            if j > i + 1 and j < len(regex) and regex[j] == ">":
-                word = regex[i + 1:j]
-                if word not in ("letter", "digit"):
-                    raise SpecError(f"token {name!r}: unknown shorthand <{word}>")
-                i = j + 1
-                continue
-          
-
-        i += 1
-
-    if depth != 0:
-        raise SpecError(f"token {name!r}: unbalanced '('")
+    return TokenSpec(tokens)
