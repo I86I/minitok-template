@@ -5,5 +5,6 @@
   "tests/test_tokenizer_cli.py": "9ee8732ad1b75982807aad7195ee9e034236c7ea94fe5a457def52fe3de22211",
   "tests/test_bpe_bonus.py": "8c036439e557a931bedb50c9094ddb3c5bef819440f3ecbb93925cfeba6d866f",
   "grading/weights.json": "70e8b61649e0a53fdf16e4380f265d3b23f5d1629a62f25764f6f053bcb3aa70",
-  ".github/workflows/classroom.yml": "63db1f2a09ac86e1826b26208e9bcc79e290fb65a0512c09bd097b93258874d5"
+  ".github/workflows/classroom.yml": "63db1f2a09ac86e1826b26208e9bcc79e290fb65a0512c09bd097b93258874d5",
+  "grading/run_tests.py": "b5b4f7d3ebf533a64b9dca8b01560e6379bb4a8454cd9ae385ed7ef5c26a7768"
 }

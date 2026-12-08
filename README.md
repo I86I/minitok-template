@@ -18,6 +18,11 @@ production BPE tokenizer.
 2. **Clone your fork** and implement the `TODO`s in `minitok/`.
 3. **Push.** GitHub Actions runs the canonical test suite on every push and
    posts your autograded score to the workflow-run summary (Actions tab).
+   A **green check only means the grader ran** — it does not mean your tests
+   passed. Your score is shown as an annotation on the run page (a ⚠️ warning
+   while any base test is not passing) and in full in the run summary; expand
+   "Test details" in the job log to see failure tracebacks. A **red ✗** means
+   canonical files were modified or the grader itself crashed.
 4. **Submit your repo link on Blackboard** (and confirm it again before the
    final deadline).
 
