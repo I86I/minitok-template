@@ -73,12 +73,10 @@ class _Parser:
         node = self.atom()
         while self.peek() == "*":
             self.i += 1
-            # The tests need: '*' after a single atom (a*, <digit>*) is
-            # one-or-more, but '*' after a ( group ) can repeat zero times
-            # (so "(a|bb)*c" accepts "c" and IDENT accepts a single letter).
+        
             kind = "star" if is_group else "plus"
             node = _Node(kind, children=[node])
-            is_group = False  # a*  then * again: stays plus-like, keep simple
+            is_group = False 
         return node
 
     def atom(self):
@@ -105,7 +103,7 @@ class _Parser:
                     raise RegexSyntaxError("unknown class <%s>" % name)
                 self.i += m.end()
                 return _Node("class", name)
-            # otherwise '<' is just a literal (e.g. the operator <)
+   
         self.i += 1
         return _Node("literal", c)
 
@@ -116,7 +114,7 @@ def parse(regex: str) -> _Node:
         raise RegexSyntaxError("empty regex")
     parser = _Parser(regex)
     node = parser.union()
-    if parser.i != len(regex):  # only a stray ')' can stop the parser early
+    if parser.i != len(regex): 
         raise RegexSyntaxError("unbalanced ')' at position %d" % parser.i)
     return node
 
@@ -164,14 +162,14 @@ def compile_regex(regex: str) -> NFA:
                 add(prev_accept, EPS, cs)
                 prev_accept = ca
             return start, prev_accept
-        # plus (one or more) and star (zero or more) share the same shape
+        
         s, a = new_state(), new_state()
         cs, ca = build(node.children[0])
         add(s, EPS, cs)
         add(ca, EPS, a)
-        add(ca, EPS, cs)  # loop back for more repetitions
+        add(ca, EPS, cs)  
         if node.kind == "star":
-            add(s, EPS, a)  # skipping the body entirely is allowed
+            add(s, EPS, a) 
         return s, a
 
     start, accept = build(ast)
