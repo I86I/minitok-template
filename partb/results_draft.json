@@ -1,0 +1,218 @@
+{
+  "bytes": 2639,
+  "characters": 2633,
+  "sha256": "3be618edc1b7695fa43574c351ca8fa48969f94ae26210b855216b3a0e69b42c",
+  "lexer": {
+    "classes": 7,
+    "emitted_classes": 6,
+    "tokens": 434,
+    "unique_lexemes": 226
+  },
+  "scratch": {
+    "merges": 100,
+    "vocabulary": 162,
+    "tokens": 1371,
+    "unique_pieces": 147,
+    "first_merges": [
+      [
+        "e",
+        " "
+      ],
+      [
+        "s",
+        " "
+      ],
+      [
+        "e",
+        "r"
+      ],
+      [
+        "e",
+        "n"
+      ],
+      [
+        "a",
+        "n"
+      ],
+      [
+        "o",
+        "r"
+      ],
+      [
+        "i",
+        "n"
+      ],
+      [
+        "t",
+        "h"
+      ]
+    ],
+    "roundtrip": true
+  },
+  "samples": [
+    {
+      "input": "sensor",
+      "lexer": [
+        [
+          "IDENT",
+          "sensor"
+        ]
+      ],
+      "scratch": [
+        "sensor"
+      ]
+    },
+    {
+      "input": "antidisestablishmentarianism",
+      "lexer": [
+        [
+          "IDENT",
+          "antidisestablishmentarianism"
+        ]
+      ],
+      "scratch": [
+        "an",
+        "t",
+        "id",
+        "i",
+        "se",
+        "st",
+        "a",
+        "b",
+        "l",
+        "i",
+        "sh",
+        "m",
+        "ent",
+        "ar",
+        "i",
+        "an",
+        "i",
+        "s",
+        "m"
+      ]
+    },
+    {
+      "input": "sesquipedalian",
+      "lexer": [
+        [
+          "IDENT",
+          "sesquipedalian"
+        ]
+      ],
+      "scratch": [
+        "se",
+        "s",
+        "qu",
+        "i",
+        "p",
+        "e",
+        "d",
+        "ali",
+        "an"
+      ]
+    },
+    {
+      "input": "long_sensor_calibration_identifier",
+      "lexer": [
+        [
+          "IDENT",
+          "long_sensor_calibration_identifier"
+        ]
+      ],
+      "scratch": [
+        "lon",
+        "g",
+        "_",
+        "sensor_",
+        "c",
+        "alibration",
+        "_",
+        "identifi",
+        "er"
+      ]
+    },
+    {
+      "input": "3.14159265",
+      "lexer": [
+        [
+          "FLOAT",
+          "3.14159265"
+        ]
+      ],
+      "scratch": [
+        "3",
+        ".",
+        "1",
+        "4",
+        "1",
+        "5",
+        "9",
+        "2",
+        "6",
+        "5"
+      ]
+    },
+    {
+      "input": "1000000",
+      "lexer": [
+        [
+          "INT",
+          "1000000"
+        ]
+      ],
+      "scratch": [
+        "1",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    {
+      "input": "1234567890",
+      "lexer": [
+        [
+          "INT",
+          "1234567890"
+        ]
+      ],
+      "scratch": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "0"
+      ]
+    },
+    {
+      "input": "😀",
+      "lexer": [
+        [
+          "EMOJI",
+          "😀"
+        ]
+      ],
+      "scratch": [
+        "😀"
+      ]
+    },
+    {
+      "input": "🚀",
+      "lexer": [
+        [
+          "EMOJI",
+          "🚀"
+        ]
+      ],
+      "scratch": [
+        "🚀"
+      ]
+    }
+  ],
+  "tiktoken": null
+}

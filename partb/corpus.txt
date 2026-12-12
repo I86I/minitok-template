@@ -1,0 +1,24 @@
+# Station inventory and sensor summary
+station = 12
+sensor_count = 48
+measurement = 3.14159265
+baseline = 0.125
+long_sensor_calibration_identifier = measurement + baseline
+threshold = 1000000
+if measurement > baseline:
+    status = "ready"
+    total = sensor_count * station
+    retry_count = 3
+    average = total / sensor_count
+    if total == threshold:
+        status = "limit"
+    else:
+        status = "normal"
+report = "sensor calibration"
+print(status, total, average)
+print("sensor report", long_sensor_calibration_identifier)
+# End of example code
+
+A tokenizer is the first stage of a language processing system. It transforms a sequence of characters into units that another program can consume. A lexer recognizes meaningful categories such as identifiers, integers, floating point numbers, operators, and punctuation. The designer chooses the regular expressions before the lexer processes an input. A finite automaton can then recognize those expressions by following transitions for each character. A longest match policy selects the longest valid prefix and uses the declared order to resolve ties. This makes the behavior predictable when several token classes could recognize the same text. In a programming language, the exact spelling of an identifier matters even if the lexer assigns the same category to many different names. The spelling is retained as a lexeme so later processing can distinguish the names. The example includes the long_sensor_calibration_identifier and values such as 3.14159265 and 1000000.
+
+A subword tokenizer solves a different problem. It needs a vocabulary that can represent many words from different domains without storing every possible word as an individual entry. Frequent sequences may become single units while unfamiliar words may be split into several units. Consider the rare words antidisestablishmentarianism and sesquipedalian, and compare them with the common word sensor. Numbers such as 2026 and 1234567890 can also have different boundaries from a lexer. Unicode characters provide another useful example: the symbols 😀 and 🚀 can be treated as literal characters by a suitably designed lexer, while a byte based tokenizer may use several pieces. Repetition in a training corpus influences learned merges. The words sensor, calibration, sensor, calibration, and sensor appear often here. The comparison should distinguish the number of token categories from the number of distinct emitted pieces, because those quantities answer different questions. The goal is to observe the segmentation rather than assume that fewer tokens always means a better representation.
