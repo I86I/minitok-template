@@ -60,6 +60,12 @@
       ],
       "scratch": [
         "sensor"
+      ],
+      "tiktoken_ids": [
+        30611
+      ],
+      "tiktoken_bytes": [
+        "b'sensor'"
       ]
     },
     {
@@ -90,6 +96,22 @@
         "i",
         "s",
         "m"
+      ],
+      "tiktoken_ids": [
+        519,
+        85342,
+        34500,
+        479,
+        8997,
+        2191
+      ],
+      "tiktoken_bytes": [
+        "b'ant'",
+        "b'idis'",
+        "b'establish'",
+        "b'ment'",
+        "b'arian'",
+        "b'ism'"
       ]
     },
     {
@@ -110,6 +132,18 @@
         "d",
         "ali",
         "an"
+      ],
+      "tiktoken_ids": [
+        9459,
+        447,
+        32821,
+        10700
+      ],
+      "tiktoken_bytes": [
+        "b'ses'",
+        "b'qu'",
+        "b'iped'",
+        "b'alian'"
       ]
     },
     {
@@ -130,6 +164,18 @@
         "_",
         "identifi",
         "er"
+      ],
+      "tiktoken_ids": [
+        4930,
+        29999,
+        100186,
+        34276
+      ],
+      "tiktoken_bytes": [
+        "b'long'",
+        "b'_sensor'",
+        "b'_calibration'",
+        "b'_identifier'"
       ]
     },
     {
@@ -151,6 +197,20 @@
         "2",
         "6",
         "5"
+      ],
+      "tiktoken_ids": [
+        18,
+        13,
+        9335,
+        20128,
+        2397
+      ],
+      "tiktoken_bytes": [
+        "b'3'",
+        "b'.'",
+        "b'141'",
+        "b'592'",
+        "b'65'"
       ]
     },
     {
@@ -166,6 +226,16 @@
         "00",
         "00",
         "00"
+      ],
+      "tiktoken_ids": [
+        1041,
+        931,
+        15
+      ],
+      "tiktoken_bytes": [
+        "b'100'",
+        "b'000'",
+        "b'0'"
       ]
     },
     {
@@ -187,6 +257,18 @@
         "8",
         "9",
         "0"
+      ],
+      "tiktoken_ids": [
+        4513,
+        10961,
+        16474,
+        15
+      ],
+      "tiktoken_bytes": [
+        "b'123'",
+        "b'456'",
+        "b'789'",
+        "b'0'"
       ]
     },
     {
@@ -199,6 +281,14 @@
       ],
       "scratch": [
         "😀"
+      ],
+      "tiktoken_ids": [
+        76460,
+        222
+      ],
+      "tiktoken_bytes": [
+        "b'\\xf0\\x9f\\x98'",
+        "b'\\x80'"
       ]
     },
     {
@@ -211,8 +301,25 @@
       ],
       "scratch": [
         "🚀"
+      ],
+      "tiktoken_ids": [
+        9468,
+        248,
+        222
+      ],
+      "tiktoken_bytes": [
+        "b'\\xf0\\x9f'",
+        "b'\\x9a'",
+        "b'\\x80'"
       ]
     }
   ],
-  "tiktoken": null
+  "tiktoken": {
+    "encoding": "cl100k_base",
+    "version": "0.14.0",
+    "vocabulary": 100277,
+    "tokens": 508,
+    "unique_ids": 273,
+    "roundtrip": true
+  }
 }

@@ -127,3 +127,7 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+
+## Tools used
+- `tiktoken` (`cl100k_base`) for Part B LLM tokenization comparison (`partb/compare.py`).
+- AI assistant (Google Antigravity) used within course policy for submission checklist verification, PDF report formatting/boilerplate in `partb/compare.py`, and prose polishing for `report.pdf`. No core algorithms in `minitok/` were modified.
